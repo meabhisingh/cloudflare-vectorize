@@ -38,6 +38,45 @@ type VectorizeParams = {
       };
 };
 
+/**
+ * Provides a TypeScript client for interacting with the Cloudflare Vectorize API.
+ *
+ * The `Vectorize` class enables management and querying of vector indexes, including
+ * creating, deleting, listing, and updating indexes, as well as inserting, upserting,
+ * deleting, and querying vectors within those indexes.
+ *
+ * Authentication is handled via Cloudflare API credentials (API key or token).
+ *
+ * @example
+ * ```typescript
+ * const vectorize = new Vectorize({
+ *   credentials: {
+ *     accountId: "your-account-id",
+ *     email: "your-email@example.com",
+ *     apiKey: "your-api-key"
+ *   }
+ * });
+ *
+ * // Create a new index
+ * await vectorize.createVectorizeIndex({ name: "my-index", description: "Test index", config: { ... } });
+ *
+ * // Insert vectors
+ * const ndjson = vectorize.toNDJSON([{ id: "vec1", values: [0.1, 0.2, 0.3] }]);
+ * await vectorize.insertVectorsIndex({ indexName: "my-index", ndjson });
+ *
+ * // Query vectors
+ * const result = await vectorize.queryVectors({
+ *   indexName: "my-index",
+ *   vector: [0.1, 0.2, 0.3],
+ *   topK: 5
+ * });
+ * ```
+ *
+ * @remarks
+ * - All methods return Promises that resolve to the API response types.
+ * - NDJSON utilities are provided for bulk vector operations.
+ * - Error handling includes parsing Cloudflare error messages.
+ */
 class Vectorize {
   private baseUrl: string = "";
   private authHeaders = {};

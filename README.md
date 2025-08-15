@@ -1,15 +1,5 @@
-# cloudflare-vectorize
+# Cloudflare Vectorize
 
-To install dependencies:
+For detailed documentation and usage instructions, visit [cloudflare-vectorize.pages.dev](https://cloudflare-vectorize.pages.dev).
 
-```bash
-bun install
-```
-
-To run:
-
-```bash
-bun run ./dist/index.cjs
-```
-
-This project was created using `bun init` in bun v1.2.15. [Bun](https://bun.sh) is a fast all-in-one JavaScript runtime.
+For inquiries, contact us at [official.6packprogrammer@gmail.com](mailto:official.6packprogrammer@gmail.com).
