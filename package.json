@@ -1,0 +1,42 @@
+{
+  "name": "cloudflare-vectorize",
+  "type": "module",
+  "version": "0.0.1",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "bun ./builder.ts && bun run generate-types",
+    "prepublishOnly": "bun run build",
+    "generate-types": "bunx tsc --emitDeclarationOnly --declaration --outDir dist",
+    "clear": "rm -rf dist"
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/meabhisingh/cloudflare-vectorize#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meabhisingh/cloudflare-vectorize.git"
+  },
+  "bugs": "https://github.com/meabhisingh/cloudflare-vectorize/issues",
+  "author": "Abhishek Singh <official.6packprogrammer@gmail.com>",
+  "devDependencies": {
+    "@types/bun": "^1.2.20",
+    "fast-glob": "^3.3.3",
+    "tslib": "^2.8.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5.9.2"
+  }
+}
