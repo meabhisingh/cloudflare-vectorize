@@ -8,7 +8,7 @@ const defaultBuildConfig: BuildConfig = {
   entrypoints,
   outdir: "./dist",
   target: "node",
-  // minify: true,
+  minify: true,
   sourcemap: "external",
   root: "src",
   external: ["@auth/core", "elysia"],
